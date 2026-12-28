@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Checklist de apertura</title>
+<meta name="claude:search" content="Checklist interactivo para abrir el local El Otro Huerto desde el celular. Son 21 tareas en seis fases con casillas grandes, barra de avance, hora de cada marca y un resumen para copiar y enviar. Se guarda en el celular y parte en blanco cada día. Colores terracota, mostaza y crema. También: lista de tareas de turno, control de apertura.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#FDFADF;--ink:#373A36;--card:#fffef4;--line:#373a3630;--soft:#5d615b;--box:#373A36}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2b2e2b;--ink:#FDFADF;--card:#373A36;--line:#fdfadf30;--soft:#d3d1ba;--box:#FDFADF}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#2b2e2b;--ink:#FDFADF;--card:#373A36;--line:#fdfadf30;--soft:#d3d1ba;--box:#FDFADF}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Barlow,"Segoe UI",Roboto,sans-serif}
+h1,h2,.n,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.1;margin:0}
+p{margin:0}.w{max-width:680px;margin:auto;padding:0 16px}
+:focus-visible{outline:3px solid #FCC600;outline-offset:2px}
+.top{background:#C3622C;color:#FDFADF;padding:22px 0 18px}
+.top svg{width:150px;fill:#FDFADF;display:block;margin-bottom:16px}.top h1{font-size:38px}
+.top label{display:block;margin-top:14px;font-weight:600}
+input[type=text],textarea{font:inherit;width:100%;border:1px solid var(--line);border-radius:4px;background:#FDFADF;color:#373A36;padding:11px 12px;margin-top:5px;min-height:46px}
+.st{position:sticky;top:0;z-index:2;background:#373A36;color:#FDFADF;padding:10px 0 12px}
+.st .w{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.big{font-size:26px}
+.bar{height:8px;background:#fdfadf38;border-radius:4px;margin:8px auto 0;overflow:hidden;width:calc(100% - 32px);max-width:648px}
+.bar i{display:block;height:100%;width:0;background:#FCC600;transition:width .3s}
+section{margin-top:22px}
+h2{display:flex;justify-content:space-between;background:#FCC600;color:#373A36;font-size:23px;padding:9px 14px;border-radius:4px 4px 0 0}
+h2 span:last-child{white-space:nowrap}
+.t{display:grid;grid-template-columns:32px 1fr auto;gap:0 14px;align-items:center;padding:12px 14px;min-height:64px;background:var(--card);border:1px solid var(--line);border-top:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.t input{appearance:none;-webkit-appearance:none;width:32px;height:32px;margin:0;border:2.5px solid var(--box);border-radius:5px;display:grid;place-items:center;cursor:pointer}
+.t input:checked{background:#C3622C;border-color:#C3622C}
+.t input:checked::after{content:"";width:8px;height:16px;border:solid #fff;border-width:0 3.5px 3.5px 0;transform:translateY(-2px) rotate(45deg)}
+.t b{font-weight:600;display:block}.t small{font-size:15px;color:var(--soft);display:block}
+.t time{font-size:15px;color:var(--soft)}
+.t:has(:checked) b{text-decoration:line-through;text-decoration-thickness:1.5px}
+.end{padding-top:26px;padding-bottom:40px}.end label{font-weight:600}
+.row{display:grid;gap:10px;margin-top:16px}
+button{font:600 17px/1.2 Barlow,"Segoe UI",sans-serif;min-height:52px;border-radius:4px;border:0;background:#C3622C;color:#fff;cursor:pointer;padding:0 16px}
+button.x{background:none;color:var(--ink);border:1px solid var(--box)}
+#msg{margin-top:12px;min-height:1.4em}#out{margin-top:10px;min-height:190px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="top"><div class="w"><svg viewBox="283 515 227 31" role="img" aria-label="El Otro Huerto"><path fill-rule="evenodd" d="M 284.07 516.47 C 284.07 516.23 284.23 516.06 284.48 516.06 L 295.11 516.06 C 295.36 516.06 295.52 516.23 295.52 516.47 L 295.52 518.75 C 295.52 519 295.36 519.16 295.11 519.16 L 287.66 519.16 C 287.5 519.16 287.42 519.24 287.42 519.41 L 287.42 528.18 C 287.42 528.34 287.5 528.43 287.66 528.43 L 294.11 528.43 C 294.36 528.43 294.53 528.59 294.53 528.84 L 294.53 531.11 C 294.53 531.36 294.36 531.52 294.11 531.52 L 287.66 531.52 C 287.5 531.52 287.42 531.61 287.42 531.77 L 287.42 540.83 C 287.42 540.99 287.5 541.07 287.66 541.07 L 295.11 541.07 C 295.36 541.07 295.52 541.24 295.52 541.49 L 295.52 543.77 C 295.52 544.01 295.36 544.18 295.11 544.18 L 284.48 544.18 C 284.23 544.18 284.07 544.01 284.07 543.77 Z M 284.07 516.47  M 300.15 516.47 C 300.15 516.23 300.31 516.06 300.56 516.06 L 303.09 516.06 C 303.33 516.06 303.5 516.23 303.5 516.47 L 303.5 540.83 C 303.5 540.99 303.58 541.07 303.75 541.07 L 311.11 541.07 C 311.36 541.07 311.52 541.24 311.52 541.49 L 311.52 543.77 C 311.52 544.01 311.36 544.18 311.11 544.18 L 300.56 544.18 C 300.31 544.18 300.15 544.01 300.15 543.77 Z M 300.15 516.47  M 333.84 539.42 C 334.09 538.59 334.18 537.98 334.18 530.12 C 334.18 522.26 334.09 521.64 333.84 520.82 C 333.43 519.54 332.36 518.83 330.87 518.83 C 329.38 518.83 328.34 519.54 327.93 520.82 C 327.64 521.64 327.56 522.26 327.56 530.12 C 327.56 537.98 327.64 538.59 327.93 539.42 C 328.34 540.71 329.38 541.41 330.87 541.41 C 332.36 541.41 333.43 540.71 333.84 539.42 M 324.7 540.38 C 324.29 539.13 324.17 538.1 324.17 530.12 C 324.17 522.14 324.29 521.11 324.7 519.86 C 325.57 517.18 327.68 515.69 330.87 515.69 C 334.05 515.69 336.2 517.18 337.03 519.86 C 337.44 521.11 337.57 522.14 337.57 530.12 C 337.57 538.1 337.44 539.13 337.03 540.38 C 336.2 543.06 334.05 544.55 330.87 544.55 C 327.68 544.55 325.57 543.06 324.7 540.38  M 346.12 544.18 C 345.88 544.18 345.71 544.02 345.71 543.77 L 345.71 519.41 C 345.71 519.24 345.62 519.16 345.46 519.16 L 340.83 519.16 C 340.58 519.16 340.41 519 340.41 518.75 L 340.41 516.47 C 340.41 516.23 340.58 516.06 340.83 516.06 L 353.94 516.06 C 354.19 516.06 354.35 516.23 354.35 516.47 L 354.35 518.75 C 354.35 519 354.19 519.16 353.94 519.16 L 349.3 519.16 C 349.14 519.16 349.06 519.24 349.06 519.41 L 349.06 543.77 C 349.06 544.02 348.89 544.18 348.64 544.18 Z M 346.12 544.18  M 362.28 536.07 C 362.28 539.88 363.52 541.08 366.5 541.08 L 368.27 541.08 C 368.44 541.08 368.52 541 368.52 540.83 L 368.52 531.32 C 368.52 531.15 368.44 531.07 368.27 531.07 L 366.5 531.07 C 363.6 531.07 362.28 532.23 362.28 536.07 M 361.45 516.06 C 361.7 516.06 361.82 516.14 361.91 516.35 L 365.42 528.09 C 365.79 528.05 366.21 528.05 366.58 528.05 L 368.27 528.05 C 368.44 528.05 368.52 527.97 368.52 527.8 L 368.52 516.47 C 368.52 516.23 368.69 516.06 368.93 516.06 L 371.46 516.06 C 371.7 516.06 371.87 516.23 371.87 516.47 L 371.87 543.77 C 371.87 544.01 371.7 544.18 371.46 544.18 L 366.54 544.18 C 361.57 544.18 358.93 542.03 358.93 536.07 C 358.93 532.31 360.17 530.04 362.36 528.92 L 358.43 516.47 C 358.35 516.27 358.43 516.06 358.64 516.06 Z M 361.45 516.06  M 385.93 539.42 C 386.18 538.59 386.27 537.98 386.27 530.12 C 386.27 522.26 386.18 521.64 385.93 520.82 C 385.52 519.54 384.45 518.83 382.96 518.83 C 381.47 518.83 380.43 519.54 380.02 520.82 C 379.73 521.64 379.65 522.26 379.65 530.12 C 379.65 537.98 379.73 538.59 380.02 539.42 C 380.43 540.71 381.47 541.41 382.96 541.41 C 384.45 541.41 385.52 540.71 385.93 539.42 M 376.8 540.38 C 376.38 539.13 376.26 538.1 376.26 530.12 C 376.26 522.14 376.38 521.11 376.8 519.86 C 377.66 517.18 379.77 515.69 382.96 515.69 C 386.14 515.69 388.29 517.18 389.12 519.86 C 389.53 521.11 389.66 522.14 389.66 530.12 C 389.66 538.1 389.53 539.13 389.12 540.38 C 388.29 543.06 386.14 544.55 382.96 544.55 C 379.77 544.55 377.66 543.06 376.8 540.38  M 401.8 516.47 C 401.8 516.23 401.97 516.06 402.22 516.06 L 404.74 516.06 C 404.99 516.06 405.16 516.23 405.16 516.47 L 405.16 527.97 C 405.16 528.14 405.24 528.22 405.4 528.22 L 411.44 528.22 C 411.61 528.22 411.69 528.14 411.69 527.97 L 411.69 516.47 C 411.69 516.23 411.86 516.06 412.1 516.06 L 414.62 516.06 C 414.87 516.06 415.04 516.23 415.04 516.47 L 415.04 543.77 C 415.04 544.01 414.87 544.18 414.62 544.18 L 412.1 544.18 C 411.86 544.18 411.69 544.01 411.69 543.77 L 411.69 531.57 C 411.69 531.4 411.61 531.32 411.44 531.32 L 405.4 531.32 C 405.24 531.32 405.16 531.4 405.16 531.57 L 405.16 543.77 C 405.16 544.01 404.99 544.18 404.74 544.18 L 402.22 544.18 C 401.97 544.18 401.8 544.01 401.8 543.77 Z M 401.8 516.47  M 421.98 537.27 L 421.98 516.47 C 421.98 516.23 422.14 516.06 422.39 516.06 L 424.92 516.06 C 425.16 516.06 425.33 516.23 425.33 516.47 L 425.33 537.69 C 425.33 540.12 426.57 541.41 428.55 541.41 C 430.54 541.41 431.78 540.12 431.78 537.69 L 431.78 516.47 C 431.78 516.23 431.95 516.06 432.2 516.06 L 434.72 516.06 C 434.96 516.06 435.13 516.23 435.13 516.47 L 435.13 537.27 C 435.13 542.11 432.57 544.55 428.55 544.55 C 424.54 544.55 421.98 542.11 421.98 537.27  M 442.07 516.47 C 442.07 516.23 442.24 516.06 442.49 516.06 L 453.11 516.06 C 453.36 516.06 453.53 516.23 453.53 516.47 L 453.53 518.75 C 453.53 519 453.36 519.16 453.11 519.16 L 445.67 519.16 C 445.5 519.16 445.42 519.24 445.42 519.41 L 445.42 528.18 C 445.42 528.34 445.5 528.43 445.67 528.43 L 452.12 528.43 C 452.37 528.43 452.54 528.59 452.54 528.84 L 452.54 531.11 C 452.54 531.36 452.37 531.52 452.12 531.52 L 445.67 531.52 C 445.5 531.52 445.42 531.61 445.42 531.77 L 445.42 540.83 C 445.42 540.99 445.5 541.07 445.67 541.07 L 453.11 541.07 C 453.36 541.07 453.53 541.24 453.53 541.49 L 453.53 543.77 C 453.53 544.01 453.36 544.18 453.11 544.18 L 442.49 544.18 C 442.24 544.18 442.07 544.01 442.07 543.77 Z M 442.07 516.47  M 468.86 524.16 C 468.86 520.36 467.62 519.16 464.65 519.16 L 462.87 519.16 C 462.7 519.16 462.62 519.24 462.62 519.41 L 462.62 528.92 C 462.62 529.09 462.7 529.17 462.87 529.17 L 464.65 529.17 C 467.54 529.17 468.86 528.01 468.86 524.16 M 469.69 544.18 C 469.45 544.18 469.32 544.09 469.24 543.89 L 465.72 532.14 C 465.35 532.19 464.94 532.19 464.56 532.19 L 462.87 532.19 C 462.7 532.19 462.62 532.27 462.62 532.43 L 462.62 543.77 C 462.62 544.01 462.46 544.18 462.21 544.18 L 459.68 544.18 C 459.44 544.18 459.27 544.01 459.27 543.77 L 459.27 516.47 C 459.27 516.23 459.44 516.06 459.68 516.06 L 464.61 516.06 C 469.57 516.06 472.21 518.21 472.21 524.16 C 472.21 527.93 470.97 530.2 468.78 531.32 L 472.71 543.77 C 472.79 543.97 472.71 544.18 472.5 544.18 Z M 469.69 544.18  M 482.34 544.18 C 482.09 544.18 481.93 544.02 481.93 543.77 L 481.93 519.41 C 481.93 519.24 481.84 519.16 481.68 519.16 L 477.05 519.16 C 476.8 519.16 476.64 519 476.64 518.75 L 476.64 516.47 C 476.64 516.23 476.8 516.06 477.05 516.06 L 490.16 516.06 C 490.41 516.06 490.57 516.23 490.57 516.47 L 490.57 518.75 C 490.57 519 490.41 519.16 490.16 519.16 L 485.52 519.16 C 485.36 519.16 485.28 519.24 485.28 519.41 L 485.28 543.77 C 485.28 544.02 485.11 544.18 484.86 544.18 Z M 482.34 544.18  M 504.21 539.42 C 504.46 538.59 504.54 537.98 504.54 530.12 C 504.54 522.26 504.46 521.64 504.21 520.82 C 503.8 519.54 502.72 518.83 501.23 518.83 C 499.75 518.83 498.71 519.54 498.3 520.82 C 498.01 521.64 497.93 522.26 497.93 530.12 C 497.93 537.98 498.01 538.59 498.3 539.42 C 498.71 540.71 499.75 541.41 501.23 541.41 C 502.72 541.41 503.8 540.71 504.21 539.42 M 495.07 540.38 C 494.66 539.13 494.54 538.1 494.54 530.12 C 494.54 522.14 494.66 521.11 495.07 519.86 C 495.94 517.18 498.05 515.69 501.23 515.69 C 504.42 515.69 506.57 517.18 507.4 519.86 C 507.81 521.11 507.93 522.14 507.93 530.12 C 507.93 538.1 507.81 539.13 507.4 540.38 C 506.57 543.06 504.42 544.55 501.23 544.55 C 498.05 544.55 495.94 543.06 495.07 540.38 "/></svg>
+<h1>Checklist de apertura</h1><p id="day"></p>
+<label for="name">Tu nombre</label><input type="text" id="name" autocomplete="off" maxlength="60" placeholder="Quién abre hoy"></div></header>
+<div class="st"><div class="w"><span class="big" id="cnt">0 de 21</span><span id="next"></span></div><div class="bar"><i id="fill"></i></div></div>
+<main class="w" id="list"></main>
+<div class="w end"><label for="obs">Observaciones</label><textarea id="obs" rows="3" placeholder="Algo que falte, falle o haya que avisar"></textarea>
+<div class="row"><button id="copy">Copiar resumen para enviar</button><button id="reset" class="x">Borrar las marcas de hoy</button></div>
+<p id="msg" role="status"></p><textarea id="out" readonly hidden aria-label="Resumen"></textarea>
+<p>Las marcas se guardan solo en este celular y la lista parte en blanco cada día.</p></div>
+<script>
+{
+const F=[
+['Abrir y barrer',[['Abre las rejas','El paso queda libre desde la vereda'],['Suelta las cadenas','No queda ninguna cadena en el paso'],['Barre la entrada','El piso de la terraza está despejado']]],
+['Encender y cargar',[['Prende la máquina de café','Está encendida y sin avisos'],['Prende las luces de los refrigeradores','Los productos se ven iluminados y están fríos'],['Prende el computador','Bsale está abierto y se puede vender'],['Deja cargando los equipos','Computador, celular y máquina de pago'],['Carga el parlante','Muestra que está cargando']]],
+['Montar la terraza',[['Saca las mesas','El centro queda libre para caminar'],['Saca sillas y banquetas','Cada mesa tiene asientos limpios'],['Pon los adornos','La terraza se ve completa desde la vereda'],['Deja el parlante afuera','Está encendido y con batería']]],
+['Dejar limpio el interior',[['Cambia la bolsa del basurero','El basurero tiene bolsa limpia'],['Ordena el reciclaje','Botellas de leche, yoghurt natural y griego'],['Trapea si hace falta','El piso está limpio y seco']]],
+['Revisar y reponer',[['Revisa el stock exhibido','Sabes qué hay que reponer'],['Revisa las fechas de vencimiento','No hay productos vencidos a la venta'],['Repón y ordena con FIFO','Adelante va lo que vence antes'],['Exhibe los galletones','Están a la vista en el mesón']]],
+['Listo para recibir',[['Pon música ambiental','Se escucha sin tapar la voz'],['Da la mirada final','Todo está en su lugar y puedes atender']]]];
+
+const $=i=>document.getElementById(i),K='eoh-apertura-',p2=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
+const now=()=>{const d=new Date();return p2(d.getHours())+':'+p2(d.getMinutes())};
+const get=k=>{try{return localStorage.getItem(K+k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(K+k,v);return true}catch{return false}};
+const T=F.flatMap(([f,ts],i)=>ts.map((t,j)=>({id:(i+1)+'.'+(j+1),f:i,t:t[0]})));
+$('list').innerHTML=F.map(([f,ts],i)=>`<section><h2><span>${i+1}. ${f}</span><span id="c${i}"></span></h2>${ts.map((t,j)=>{const c=(i+1)+'.'+(j+1);return `<label class="t"><input type="checkbox" id="t${i+1}-${j+1}" data-id="${c}"><span><b>${c} ${t[0]}</b><small>${t[1]}</small></span><time></time></label>`}).join('')}</section>`).join('');
+const B=[...document.querySelectorAll('[data-id]')];
+let day,S;
+const load=()=>{day=today();S={c:{},o:''};try{const v=JSON.parse(get(day));if(v&&v.c)S={c:v.c,o:v.o||''}}catch{}$('obs').value=S.o;$('out').hidden=true;$('msg').textContent='';
+ $('day').textContent=new Date().toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).replace(/^./,x=>x.toUpperCase());
+ try{Object.keys(localStorage).filter(k=>/^eoh-apertura-\d/.test(k)&&k!==K+day).forEach(k=>localStorage.removeItem(k))}catch{}draw()};
+const save=()=>{if(!put(day,JSON.stringify(S)))$('msg').textContent='Este navegador no guarda las marcas. No cierres la página hasta terminar.'};
+const draw=()=>{B.forEach(b=>{const h=S.c[b.dataset.id];b.checked=!!h;b.closest('.t').querySelector('time').textContent=h||''});
+ const n=T.filter(t=>S.c[t.id]).length,x=T.find(t=>!S.c[t.id]);$('cnt').textContent=n+' de '+T.length;$('fill').style.width=n/T.length*100+'%';$('next').textContent=x?'Sigue: '+x.id:'Apertura completa';
+ F.forEach(([f,ts],i)=>$('c'+i).textContent=T.filter(t=>t.f===i&&S.c[t.id]).length+'/'+ts.length)};
+const roll=()=>{if(today()!==day){load();return true}return false};
+$('list').onchange=e=>{const id=e.target.dataset.id,on=e.target.checked;roll();if(on)S.c[id]=now();else delete S.c[id];save();draw()};
+$('obs').oninput=e=>{S.o=e.target.value;save()};
+$('name').value=get('nombre')||'';$('name').oninput=e=>put('nombre',e.target.value);
+document.addEventListener('visibilitychange',()=>document.hidden||roll());setInterval(roll,60000);
+$('copy').onclick=async()=>{const n=T.filter(t=>S.c[t.id]).length,f=T.filter(t=>!S.c[t.id]),h=Object.values(S.c).sort();
+ const r=['Apertura El Otro Huerto',$('day').textContent,'Responsable: '+($('name').value.trim()||'sin nombre'),'Tareas listas: '+n+' de '+T.length,...(h.length?['Primera marca: '+h[0]+', última: '+h.at(-1)]:[]),...(f.length?['Pendientes:',...f.map(t=>'- '+t.id+' '+t.t)]:['Apertura completa']),...(S.o.trim()?['Observaciones: '+S.o.trim()]:[])].join('\n');
+ $('out').value=r;$('out').hidden=false;
+ try{await navigator.clipboard.writeText(r);$('msg').textContent='Resumen copiado. Pégalo en el chat del equipo.'}catch{$('msg').textContent='Mantén presionado el texto para copiarlo.';$('out').focus();$('out').select()}};
+let arm=0;$('reset').onclick=()=>{if(!arm){$('reset').textContent='Toca otra vez para borrar';arm=setTimeout(()=>{arm=0;$('reset').textContent='Borrar las marcas de hoy'},4000);return}
+ clearTimeout(arm);arm=0;$('reset').textContent='Borrar las marcas de hoy';S={c:{},o:''};$('obs').value='';$('out').hidden=true;save();draw();scrollTo(0,0)};
+load();
+}
+</script></body></html>
