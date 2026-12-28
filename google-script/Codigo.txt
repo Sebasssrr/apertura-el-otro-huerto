@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc Solo usa esta planilla, no el resto del Drive. */
 /* Apertura El Otro Huerto: guía, checklist y registro en esta planilla */
 const HOJA = 'Registro';
 const TITULOS = ['Fecha', 'Nombre', 'Avance', 'Primera marca', 'Última marca', 'Pendientes', 'Observaciones', 'Datos'];
