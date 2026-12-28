@@ -40,6 +40,20 @@ function doGet(e) {
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
+/* Recibe las marcas desde la página en GitHub, sin usar cuentas de Google */
+function doPost(e) {
+  let r;
+  try {
+    const q = JSON.parse(e.postData.contents), a = q.a || [];
+    const f = { leer: leer, guardar: guardar, turnos: turnos }[q.f];
+    if (!f) throw new Error('Pedido no válido');
+    r = { ok: true, r: f.apply(null, a) };
+  } catch (x) {
+    r = { ok: false, e: String(x && x.message || x) };
+  }
+  return ContentService.createTextOutput(JSON.stringify(r)).setMimeType(ContentService.MimeType.JSON);
+}
+
 /* Ejecuta esta función una vez para crear la hoja y dar el permiso */
 function preparar() {
   hoja_();
