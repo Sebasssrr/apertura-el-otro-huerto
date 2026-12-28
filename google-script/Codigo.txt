@@ -32,10 +32,6 @@ function doGet(e) {
     html = poner(html, '@@PG@@', cierre ? '?p=cierre' : '');
     html = poner(html, '@@PO@@', cierre ? '?p=checklist' : '?p=checklist-cierre');
   } else if (cierre) {
-    /* las escenas que se repiten se toman de la guía de apertura */
-    archivo('Guia').split('<img class="sc" src="').slice(1).forEach(function (x, i) {
-      html = poner(html, '@@E' + ('0' + (i + 1)).slice(-2) + '@@', x.slice(0, x.indexOf('"')));
-    });
     const x = html.split('<img class="sc" src="').pop();
     html = poner(html, '@@FIN@@', x.slice(0, x.indexOf('"')));
   }
