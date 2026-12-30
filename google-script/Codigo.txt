@@ -3,21 +3,32 @@
 const HOJA = 'Registro', HOJA_CIERRE = 'Registro cierre';
 const TITULOS = ['Fecha', 'Nombre', 'Avance', 'Primera marca', 'Última marca', 'Pendientes', 'Observaciones', 'Datos'];
 const TAREAS = {
-  '1.1': 'Abre las rejas', '1.2': 'Suelta las cadenas', '1.3': 'Barre la entrada',
-  '2.1': 'Prende la máquina de café', '2.2': 'Prende las luces de los refrigeradores', '2.3': 'Prende el computador', '2.4': 'Deja cargando los equipos', '2.5': 'Carga el parlante',
-  '3.1': 'Saca las mesas', '3.2': 'Saca sillas y banquetas', '3.3': 'Pon los adornos', '3.4': 'Deja el parlante afuera',
-  '4.1': 'Cambia la bolsa del basurero', '4.2': 'Ordena el reciclaje', '4.3': 'Trapea si hace falta',
-  '5.1': 'Revisa el stock exhibido', '5.2': 'Revisa las fechas de vencimiento', '5.3': 'Repón y ordena con FIFO', '5.4': 'Exhibe los galletones',
-  '6.1': 'Pon música ambiental', '6.2': 'Da la mirada final'
+  '1.1': 'Revisa el local por fuera', '1.2': 'Abre las rejas', '1.3': 'Suelta las cadenas', '1.4': 'Entra y revisa que todo esté bien', '1.5': 'Riega las plantas', '1.6': 'Barre la entrada',
+  '2.1': 'Prende la máquina de café', '2.2': 'Revisa los refrigeradores', '2.3': 'Prende el computador', '2.4': 'Deja cargando los equipos', '2.5': 'Carga el parlante',
+  '3.1': 'Saca las mesas', '3.2': 'Saca sillas y banquetas', '3.3': 'Pon los adornos y las palomas', '3.4': 'Deja el parlante afuera',
+  '4.1': 'Cambia la bolsa del basurero', '4.2': 'Ordena el reciclaje', '4.3': 'Repasa la máquina de café', '4.4': 'Trapea si hace falta',
+  '5.1': 'Revisa el stock exhibido', '5.2': 'Revisa las fechas de vencimiento', '5.3': 'Repón y ordena con FIFO', '5.4': 'Exhibe los galletones', '5.5': 'Revisa los vasos con logo',
+  '6.1': 'Abre la caja', '6.2': 'Pon música ambiental', '6.3': 'Da la mirada final',
+  '7.1': 'Cierra tu caja', '7.2': 'Traspasa los pendientes'
 };
 const TAREAS_CIERRE = {
-  '1.1': 'Avisa el último pedido', '1.2': 'Anota lo que falta', '1.3': 'Guarda los galletones',
-  '2.1': 'Apaga la música y entra el parlante', '2.2': 'Guarda los adornos', '2.3': 'Entra las sillas', '2.4': 'Entra las mesas',
-  '3.1': 'Limpia el mesón y la máquina de café', '3.2': 'Retira la basura',
-  '4.1': 'Cierra la caja en Bsale', '4.2': 'Cuadra los pagos', '4.3': 'Informa las novedades',
-  '5.1': 'Apaga el computador', '5.2': 'Apaga la máquina de café', '5.3': 'Apaga las luces de los refrigeradores',
-  '6.1': 'Asegura las banquetas con cadena', '6.2': 'Revisa puertas y accesos', '6.3': 'Cierra las rejas'
+  '1.1': 'Abre tu caja', '1.2': 'Recibe los pendientes',
+  '2.1': 'Avisa el último pedido', '2.2': 'Anota lo que falta', '2.3': 'Guarda los galletones',
+  '3.1': 'Apaga la música y entra el parlante', '3.2': 'Guarda los adornos y las palomas', '3.3': 'Entra las sillas', '3.4': 'Entra las mesas',
+  '4.1': 'Ordena y limpia el mesón', '4.2': 'Limpia la máquina de café', '4.3': 'Prepara los vasos con logo', '4.4': 'Saca la basura',
+  '5.1': 'Cuadra los pagos', '5.2': 'Cierra la caja en Bsale', '5.3': 'Informa las novedades',
+  '6.1': 'Apaga el computador', '6.2': 'Apaga la máquina de café', '6.3': 'Revisa los refrigeradores',
+  '7.1': 'Asegura las banquetas con cadena', '7.2': 'Revisa puertas y accesos', '7.3': 'Apaga las luces y activa la alarma', '7.4': 'Cierra las rejas'
 };
+/* El cambio de turno solo se hace de lunes a viernes: 7 en apertura, 1 en cierre */
+function tareasDelDia_(dia, cierre) {
+  const p = dia.split('-'), n = new Date(+p[0], p[1] - 1, +p[2]).getDay(), todas = cierre ? TAREAS_CIERRE : TAREAS, r = {};
+  Object.keys(todas).forEach(function (id) {
+    if ((n === 0 || n === 6) && id.indexOf(cierre ? '1.' : '7.') === 0) return;
+    r[id] = todas[id];
+  });
+  return r;
+}
 
 /* Páginas: sin nada, guía de apertura; ?p=cierre, guía de cierre; ?p=checklist y ?p=checklist-cierre */
 function doGet(e) {
@@ -104,7 +115,7 @@ function guardar(dia, nombre, marcas, obs, cierre) {
   nombre = limpiar_(nombre, 60);
   obs = limpiar_(obs, 500);
   if (!/^\d{4}-\d\d-\d\d$/.test(dia) || !nombre) throw new Error('Falta el nombre');
-  const tareas = cierre ? TAREAS_CIERRE : TAREAS, c = {}, ids = Object.keys(tareas);
+  const tareas = tareasDelDia_(dia, cierre), c = {}, ids = Object.keys(tareas);
   ids.forEach(function (id) {
     if (marcas && /^\d\d:\d\d$/.test(marcas[id])) c[id] = marcas[id];
   });
